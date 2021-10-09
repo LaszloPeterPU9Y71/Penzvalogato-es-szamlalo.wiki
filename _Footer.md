@@ -1,1 +1,0 @@
-Ezt nem tudom hogy mi,de meglátjuk!
