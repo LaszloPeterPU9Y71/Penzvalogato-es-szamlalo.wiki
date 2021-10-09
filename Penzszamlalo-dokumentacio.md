@@ -17,21 +17,21 @@ Funkciók:
 A gépezet kivitelezésénél már az első lépésnél hibát vétettem, olyan kapcsolókat rendeltem amelyek nem voltak alkalmasak a kis súlyok érzékelésére ezért rendeltem fénysorompókat. 
 Az érzékelőkről sajnos nem sok dokumentációt találtam, ezért, hogy meg tudjam állapítani, hogy alapértelmezetten milyen jelet ad, bekötöttem és a következő kis programmal próbáltam megfejteni:
 
-`import RPi.GPIO as GPIO
-GPIO.setmod(GPIO.BOARD)
-GPIO.setup(40,GPIO.IN)
-input = GPIO.input(40)
+`import RPi.GPIO as GPIO`
+`GPIO.setmod(GPIO.BOARD)`
+`GPIO.setup(40,GPIO.IN)`
+`input = GPIO.input(40)`
 
-while True:
-  if (GPIO.input(40)):
-    print("Adja a jelet")
-  else: print("Valami közte van")
+`while True:`
+  `if (GPIO.input(40)):`
+    `print("Adja a jelet")`
+  `else: print("Valami közte van")`
 
 Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle jelet ad véletlen szerűen, így megoldás után kellett néznem, ami a jeladó kábelbe beépített 5K-s ellenállás lett. Így már megfelelően működik!
 
 2021-10-09
 
-A mai napon összeraktam a mechanikus részeit a terveimnek. A vázát és a belső válogató mechanizmust tisztán kartonpapírból építettem, ebbe kerültek bele az érzékelők és a hátulján lévő dobozba szerkesztem majd bele az alaplapot és az alaplapon lévő kijelzőt, amin az output adatok megjelnnek majd. Ezen van 4 darab gomb, amik a funkciógombok lesznek, amelyek megnyomásával elérhető a kíván akció a gép részéről. 
+A mai napon összeraktam a mechanikus részeit a terveimnek. A vázát és a belső válogató mechanizmust tisztán kartonpapírból építettem, ebbe kerültek bele az érzékelők és a hátulján lévő dobozba szerkesztem majd bele az alaplapot és az alaplapon lévő kijelzőt, amin az output adatok megjelnnek majd. Ezen van 4 darab gomb, amik a funkciógombok lesznek, amelyek megnyomásával elérhető a kívánt akció a gép részéről. 
 
 
   `
