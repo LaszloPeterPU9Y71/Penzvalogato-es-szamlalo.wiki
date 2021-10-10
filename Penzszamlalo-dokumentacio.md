@@ -18,14 +18,22 @@ A gépezet kivitelezésénél már az első lépésnél hibát vétettem, olyan 
 Az érzékelőkről sajnos nem sok dokumentációt találtam, ezért, hogy meg tudjam állapítani, hogy alapértelmezetten milyen jelet ad, bekötöttem és a következő kis programmal próbáltam megfejteni:
 
 `import RPi.GPIO as GPIO`
+
 `GPIO.setmod(GPIO.BOARD)`
+
 `GPIO.setup(40,GPIO.IN)`
+
 `input = GPIO.input(40)`
 
+
 `while True:`
+
   `if (GPIO.input(40)):`
+
     `print("Adja a jelet")`
+
   `else: print("Valami közte van")`
+
 
 Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle jelet ad véletlen szerűen, így megoldás után kellett néznem, ami a jeladó kábelbe beépített 5K-s ellenállás lett. Így már megfelelően működik!
 
