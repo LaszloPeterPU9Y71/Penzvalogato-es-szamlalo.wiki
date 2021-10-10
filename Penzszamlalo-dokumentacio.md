@@ -33,5 +33,10 @@ Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle 
 
 A mai napon összeraktam a mechanikus részeit a terveimnek. A vázát és a belső válogató mechanizmust tisztán kartonpapírból építettem, ebbe kerültek bele az érzékelők és a hátulján lévő dobozba szerkesztem majd bele az alaplapot és az alaplapon lévő kijelzőt, amin az output adatok megjelnnek majd. Ezen van 4 darab gomb, amik a funkciógombok lesznek, amelyek megnyomásával elérhető a kívánt akció a gép részéről. 
 
+2021-10-10
+
+Mivel a Magyar Nemzeti Bank honlapja szerint 0,9 mm a különbség a 200Ft és az 50 Ft-os között, sajnos az eredeti elgondolással nem tudom megoldani a válogatást, így a biztos megoldást választom, külön kell beledobni a 200-s érmét és az 50 forintos érmét.
+A többi érme válogatása a nagyobb különbségek miatt remekül működik.
+
 
   `
