@@ -11,8 +11,7 @@ Funkciók:
       Pl: Teljes összeg: 5265 Ft; 5 forintos: 10 db
   * Az erre kijelölt gombbal, az éppen kiírt mennyiséget nullázni lehet
       Amennyiben nem a teljes összeget akarjuk kivenni, lehetőség van a különböző fajták nullázására
-
-
+  * A teljes összeget nullázza az egyik funkciógomb
 
 A gépezet kivitelezésénél már az első lépésnél hibát vétettem, olyan kapcsolókat rendeltem amelyek nem voltak alkalmasak a kis súlyok érzékelésére ezért rendeltem fénysorompókat. 
 Az érzékelőkről sajnos nem sok dokumentációt találtam, ezért, hogy meg tudjam állapítani, hogy alapértelmezetten milyen jelet ad, bekötöttem és a következő kis programmal próbáltam megfejteni:
@@ -35,16 +34,22 @@ Az érzékelőkről sajnos nem sok dokumentációt találtam, ezért, hogy meg t
   `else: print("Valami közte van")`
 
 
-Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle jelet ad véletlen szerűen, így megoldás után kellett néznem, ami a jeladó kábelbe beépített 5K-s ellenállás lett. Így már megfelelően működik!
+Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle jelet ad véletlen szerűen, így megoldás után kellett néznem, ami a jeladó kábelbe beépített 5K-s ellenállás lett volna, de mivel a raspberrynek van beépített ellenállása, így a szoftvere beállítások után néztem, de sajnos a problémámat nem tudtam maradéktalanul megoldani, de még nem adtam fel. 
 
 2021-10-09
 
-A mai napon összeraktam a mechanikus részeit a terveimnek. A vázát és a belső válogató mechanizmust tisztán kartonpapírból építettem, ebbe kerültek bele az érzékelők és a hátulján lévő dobozba szerkesztem majd bele az alaplapot és az alaplapon lévő kijelzőt, amin az output adatok megjelnnek majd. Ezen van 4 darab gomb, amik a funkciógombok lesznek, amelyek megnyomásával elérhető a kívánt akció a gép részéről. 
+A mai napon összeraktam a mechanikus részeit a terveimnek. A vázát és a belső válogató mechanizmust tisztán kartonpapírból építettem, ebbe kerültek bele az érzékelők és a hátulján lévő dobozba szerkesztem majd bele az alaplapot és az alaplapon lévő kijelzőt, amin az output adatok megjelennek majd. Ezen van 4 darab gomb, amik a funkciógombok lesznek, amelyek megnyomásával elérhető a kívánt akció a gép részéről. 
 
 2021-10-10
 
 Mivel a Magyar Nemzeti Bank honlapja szerint 0,9 mm a különbség a 200Ft és az 50 Ft-os között, sajnos az eredeti elgondolással nem tudom megoldani a válogatást, így a biztos megoldást választom, külön kell beledobni a 200-s érmét és az 50 forintos érmét.
 A többi érme válogatása a nagyobb különbségek miatt remekül működik.
 
+2021-10-25  
+
+2 hét hosszas kínlódás után és egy meghalt SD kártya helyett új beszerzése után, végre sikerült életet lehelnem a kicsi rádugható LCD kijelzőbe, aminek a típusa RB-LCD-16x2 és itt beszerezhető: https://www.conrad.hu/p/joy-it-rb-lcd-16x2-kijelzomodul-56-cm-222-coll-16-x-2-pixel-alkalmas-raspberry-pi-1070528
+A feladat nehézségét a python programozás beli hiányosságaim okozták, amiket egész jól sikerült kikupálnom és az, hogy pontosan meg kellett tudnom, hogy a kijelző melyik pinről kapja az adatot és melyiken szolgáltatja azokat, ezek beállítása nem kevés energia és időbefektetésbe került, de végül sikerült.
+
+Sajnos az első gyenge próbálkozásra az érzékelő az érzékelési sebességének töredékét tudta csak, a gyári specifikációja 2ms, de bőven tizedekben volt mérhető az érzékelése, ami túl lassú volt ahhoz, hogy az adó és vevő közt elhaladó érmét érzékelhesse. Ezt is beállításokkal sikerült kiküszöbölnöm, így már minden elhaladó érménél érzékel, így a két legnagyobb problémámat megoldottam, már csak a funkciók lekódolása van hátra.
 
   `
