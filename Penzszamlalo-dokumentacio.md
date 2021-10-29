@@ -52,4 +52,10 @@ A feladat nehézségét a python programozás beli hiányosságaim okozták, ami
 
 Sajnos az első gyenge próbálkozásra az érzékelő az érzékelési sebességének töredékét tudta csak, a gyári specifikációja 2ms, de bőven tizedekben volt mérhető az érzékelése, ami túl lassú volt ahhoz, hogy az adó és vevő közt elhaladó érmét érzékelhesse. Ezt is beállításokkal sikerült kiküszöbölnöm, így már minden elhaladó érménél érzékel, így a két legnagyobb problémámat megoldottam, már csak a funkciók lekódolása van hátra.
 
+2021-10-29
+A kód nagy része megvan, 4 nyomógombból már 3-nak remekül működik a funkciója, a kód is gyarapodott bőven, valószínűleg sokkal szebben, gyorsabban meg lehetett volna oldani, de működik és teszi a dolgát. 
+Még egy probléma lépett fel, mégpedig az, hogy a gipszkarton nem a tartósságáról híres, így már a mechanikus válogató lap a tesztek során már vétett hibákat, így azt kénytelen leszek megcsinálni az eredetei tervnek megfelelően valamiféle rétegelt lemezből, amit sokkal pontosabban meg lehet munkálni és a kopásállósága is megfelelő a beadandónak. 
+A hétvégére a terv az, hogy befejezem az egészet, megcsinálom a lapot, rendesen bedobozolom a kábeleket, hogy igényesen nézzenek ki és kedden beviszem a munkahelyemre rendes nagy tesztre, ahol viszonylag sok érmével lehet nagy sorozatokban tesztelni a pontosságát és a kód hosszútávú működőképességét. 
+
+
   `
