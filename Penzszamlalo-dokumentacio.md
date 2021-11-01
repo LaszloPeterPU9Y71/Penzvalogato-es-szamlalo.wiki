@@ -9,8 +9,6 @@ Funkciók:
   * Számolja a pénzérmék darabszámát külön-külön is.
   * Az erre kijelölt gomb megnyomásakor kiírja, hogy milyen adat szerepel a kijelzőn és a megfelelő mennyiséget is. 
       Pl: Teljes összeg: 5265 Ft; 5 forintos: 10 db
-  * Az erre kijelölt gombbal, az éppen kiírt mennyiséget nullázni lehet
-      Amennyiben nem a teljes összeget akarjuk kivenni, lehetőség van a különböző fajták nullázására
   * A teljes összeget nullázza az egyik funkciógomb
 
 A gépezet kivitelezésénél már az első lépésnél hibát vétettem, olyan kapcsolókat rendeltem amelyek nem voltak alkalmasak a kis súlyok érzékelésére ezért rendeltem fénysorompókat. 
@@ -34,7 +32,7 @@ Az érzékelőkről sajnos nem sok dokumentációt találtam, ezért, hogy meg t
   `else: print("Valami közte van")`
 
 
-Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle jelet ad véletlen szerűen, így megoldás után kellett néznem, ami a jeladó kábelbe beépített 5K-s ellenállás lett volna, de mivel a raspberrynek van beépített ellenállása, így a szoftvere beállítások után néztem, de sajnos a problémámat nem tudtam maradéktalanul megoldani, de még nem adtam fel. 
+Sajnos a teszt során kiderült, hogy ha simán van bekötve akkor minden féle jelet ad véletlen szerűen, így megoldás után kellett néznem, ami a jeladó kábelbe beépített 5K-s ellenállás lett volna, de mivel a raspberrynek van beépített ellenállása, így a szoftveres beállítások után néztem, de sajnos a problémámat nem tudtam maradéktalanul megoldani, de még nem adtam fel. 
 
 2021-10-09
 
@@ -54,8 +52,15 @@ Sajnos az első gyenge próbálkozásra az érzékelő az érzékelési sebessé
 
 2021-10-29
 A kód nagy része megvan, 4 nyomógombból már 3-nak remekül működik a funkciója, a kód is gyarapodott bőven, valószínűleg sokkal szebben, gyorsabban meg lehetett volna oldani, de működik és teszi a dolgát. 
-Még egy probléma lépett fel, mégpedig az, hogy a gipszkarton nem a tartósságáról híres, így már a mechanikus válogató lap a tesztek során már vétett hibákat, így azt kénytelen leszek megcsinálni az eredetei tervnek megfelelően valamiféle rétegelt lemezből, amit sokkal pontosabban meg lehet munkálni és a kopásállósága is megfelelő a beadandónak. 
+Még egy probléma lépett fel, mégpedig az, hogy a karton nem a tartósságáról híres, így már a mechanikus válogató lap a tesztek során már vétett hibákat, így azt kénytelen leszek megcsinálni az eredetei tervnek megfelelően valamiféle rétegelt lemezből, amit sokkal pontosabban meg lehet munkálni és a kopásállósága is megfelelő a beadandónak. 
 A hétvégére a terv az, hogy befejezem az egészet, megcsinálom a lapot, rendesen bedobozolom a kábeleket, hogy igényesen nézzenek ki és kedden beviszem a munkahelyemre rendes nagy tesztre, ahol viszonylag sok érmével lehet nagy sorozatokban tesztelni a pontosságát és a kód hosszútávú működőképességét. 
+
+2021.11.01
+
+A hétvége eredménye az, hogy a válogató lapot rétegelt lemezből tized pontosan kimartam, így már megfelelően működik a válogatás. 
+A gombok teendőit lekódoltam, kiválóan működnek
+Az LC kijelző működése remek, bár a 2x16 karakter, az eléggé beszűkíti a lehetőségeket, de úgy gondolom kihoztam belőle a maximumot. 
+Végül minden úgy működik ahogy elterveztem, így elkészítem a dokumentációt és kész :) 
 
 
   `
