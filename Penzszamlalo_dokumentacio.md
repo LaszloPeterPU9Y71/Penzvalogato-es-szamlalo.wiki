@@ -114,7 +114,7 @@ otven = 6
 ketszaz = 5
 
 
-#Ez a kód fut le akkor, amikor valamelyik érzékelő jelet ad! Tulajdonképpen megnyitja a címlethez tartozó file-t a benne tárolt értékhez, ( ami a darabszámát jelenti a címletnek)  hozzáad egyed majd bezárja a file-t, kiírja hogy az adott címletből hány darab van és várja a következő jelet. ```
+#Ez a kód fut le akkor, amikor valamelyik érzékelő jelet ad! Tulajdonképpen megnyitja a címlethez tartozó file-t a benne tárolt értékhez, ( ami a darabszámát jelenti a címletnek)  hozzáad egyed majd bezárja a file-t, kiírja hogy az adott címletből hány darab van és várja a következő jelet.
 
 def break_beam_callback_ot(channel):
 
