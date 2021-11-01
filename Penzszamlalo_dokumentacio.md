@@ -117,232 +117,402 @@ ketszaz = 5
 #Ez a kód fut le akkor, amikor valamelyik érzékelő jelet ad! Tulajdonképpen megnyitja a címlethez tartozó file-t a benne tárolt értékhez, ( ami a darabszámát jelenti a címletnek)  hozzáad egyed majd bezárja a file-t, kiírja hogy az adott címletből hány darab van és várja a következő jelet. ```
 
 def break_beam_callback_ot(channel):
+
         if GPIO.input(ot):
+
             lcd.clear()
+
             with open('file5') as file:
+
                 ot_db = file.read()
+
             temp = int(ot_db) + 1
+
             
             with open('file5', 'w') as file:
+
                 file.write (str(temp)
+
             lcd.message('Otforintosok:\n')
+
             lcd.message(str(temp) + ' db')
+
 def break_beam_callback_szaz(channel):
+
         if GPIO.input(szaz):
-           lcd.clear()```
-            with open('file100') as file:```
-               szaz_db = file.read()```
-            temp = int(szaz_db) + 1```
-            
-            with open('file100', 'w') as file:```
-                file.write (str(temp))```
-           lcd.message('Szazforintosok:\n')```
-           lcd.message(str(temp) + ' db')```
-def break_beam_callback_tiz(channel):```
-        if GPIO.input(tiz):```
-           lcd.clear()```
-            ```with open('file10') as file:```
-                ```tiz_db = file.read()```
-            
-            ```temp = int(tiz_db) + 1```
-            
-            ```with open('file10', 'w') as file:```
-                ```file.write (str(temp))```
-            ```lcd.message('Tizforintosok:\n')```
-            ```lcd.message(str(temp) + ' db')```
-```def break_beam_callback_husz(channel):```
-        ```if GPIO.input(husz):```
-            ```lcd.clear()```
-            ```with open('file20') as file:```
-                ```husz_db = file.read()```
-            
-            ```temp = int(husz_db) + 1```
-            
-            ```with open('file20', 'w') as file:```
-                ```file.write (str(temp))```
-            ```lcd.message('Huszforintosok:\n')```
-            ```lcd.message(str(temp) + ' db')```
-```def break_beam_callback_otven(channel):```
-        ```if GPIO.input(otven):```
-            ```lcd.clear()```
-            ```with open('file50') as file:```
-                ```otven_db = file.read()```
-            
-            ```temp = int(otven_db) + 1```
-            
-            ```with open('file50', 'w') as file:```
-                ```file.write (str(temp))```
-            ```lcd.message('Otvenforintosok:\n')```
-            ```lcd.message(str(temp) + ' db')```
-```def break_beam_callback_ketszaz(channel):```
-        ```if GPIO.input(ketszaz):```
-            ```lcd.clear()```
-            ```with open('file200') as file:```
-                ```ketszaz_db = file.read()```
-            
-            ```temp = int(ketszaz_db) + 1```
-            
-            ```with open('file200', 'w') as file:```
-                ```file.write (str(temp))```
-            ```lcd.message('Ketszazasok:\n')```
-            ```lcd.message(str(temp) + 'db')```
-            
-```#Itt inicializáljuk az érzékelőket```
 
-```GPIO.setmode(GPIO.BCM) ```
-```GPIO.setup(ot, GPIO.IN, pull_up_down=GPIO.PUD_UP)```
-```GPIO.setup(szaz, GPIO.IN, pull_up_down=GPIO.PUD_UP)```
-```GPIO.setup(tiz, GPIO.IN, pull_up_down=GPIO.PUD_UP)```
-```GPIO.setup(husz, GPIO.IN, pull_up_down=GPIO.PUD_UP)```
-```GPIO.setup(otven, GPIO.IN, pull_up_down=GPIO.PUD_UP)```
-```GPIO.setup(ketszaz, GPIO.IN, pull_up_down=GPIO.PUD_UP)```
+           lcd.clear()
 
-```#Amikor valamelyik címletnél jelet ad az érzékelő, akkor a megfelelő címlet kódját meghívja és lefuttatja```
+            with open('file100') as file:
 
-```GPIO.add_event_detect(ot, GPIO.BOTH, callback=break_beam_callback_ot)```
-```GPIO.add_event_detect(szaz, GPIO.BOTH, callback=break_beam_callback_szaz)```
-```GPIO.add_event_detect(tiz, GPIO.BOTH, callback=break_beam_callback_tiz) ```
-```GPIO.add_event_detect(husz, GPIO.BOTH, callback=break_beam_callback_husz)        ```
-```GPIO.add_event_detect(otven, GPIO.BOTH, callback=break_beam_callback_otven)```
-```GPIO.add_event_detect(ketszaz, GPIO.BOTH, callback=break_beam_callback_ketszaz)```
+               szaz_db = file.read()
 
-```#Kapcsoló jelének kezdőértékének beállítása.```
+            temp = int(szaz_db) + 1
 
-```SW2_state = 0```
-```SW3_state = 0```
-```SW4_state = 0```
+            
+            with open('file100', 'w') as file:
 
-```try:```
-    ```while True:```
+                file.write (str(temp))
+
+           lcd.message('Szazforintosok:\n')
+
+           lcd.message(str(temp) + ' db')
+
+def break_beam_callback_tiz(channel):
+
+        if GPIO.input(tiz):
+
+           lcd.clear()
+
+            with open('file10') as file:
+
+                tiz_db = file.read()
+
+            
+            temp = int(tiz_db) + 1
+            
+
+            with open('file10', 'w') as file:
+
+                file.write (str(temp))
+
+            lcd.message('Tizforintosok:\n')
+
+            lcd.message(str(temp) + ' db')
+
+def break_beam_callback_husz(channel):
+
+        if GPIO.input(husz):
+
+            lcd.clear()
+
+            with open('file20') as file:
+
+                husz_db = file.read()
+
+            
+            temp = int(husz_db) + 1
+
+            
+            with open('file20', 'w') as file:
+
+                file.write (str(temp))
+
+            lcd.message('Huszforintosok:\n')
+
+            lcd.message(str(temp) + ' db')
+
+def break_beam_callback_otven(channel):
+
+        if GPIO.input(otven):
+
+            lcd.clear()
+
+            with open('file50') as file:
+
+                otven_db = file.read()
+
+            
+            temp = int(otven_db) + 1
+
+            
+            with open('file50', 'w') as file:
+
+                file.write (str(temp))
+
+            lcd.message('Otvenforintosok:\n')
+
+            lcd.message(str(temp) + ' db')
+
+def break_beam_callback_ketszaz(channel):
+
+        if GPIO.input(ketszaz):
+
+            lcd.clear()
+
+            with open('file200') as file:
+
+                ketszaz_db = file.read()
+
+            
+            temp = int(ketszaz_db) + 1
+
+            
+            with open('file200', 'w') as file:
+
+                file.write (str(temp))
+
+            lcd.message('Ketszazasok:\n')
+
+            lcd.message(str(temp) + 'db')
+
+            
+#Itt inicializáljuk az érzékelőket
+
+GPIO.setmode(GPIO.BCM)
+
+GPIO.setup(ot, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+GPIO.setup(szaz, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+GPIO.setup(tiz, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+GPIO.setup(husz, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+GPIO.setup(otven, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+GPIO.setup(ketszaz, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+
+#Amikor valamelyik címletnél jelet ad az érzékelő, akkor a megfelelő címlet kódját meghívja és lefuttatja
+
+GPIO.add_event_detect(ot, GPIO.BOTH, callback=break_beam_callback_ot)
+
+GPIO.add_event_detect(szaz, GPIO.BOTH, callback=break_beam_callback_szaz)
+
+GPIO.add_event_detect(tiz, GPIO.BOTH, callback=break_beam_callback_tiz)
+
+GPIO.add_event_detect(husz, GPIO.BOTH, callback=break_beam_callback_husz)
+
+GPIO.add_event_detect(otven, GPIO.BOTH, callback=break_beam_callback_otven)
+
+GPIO.add_event_detect(ketszaz, GPIO.BOTH, callback=break_beam_callback_ketszaz)
+
+
+#Kapcsoló jelének kezdőértékének beállítása.
+
+SW2_state = 0
+
+SW3_state = 0
+
+SW4_state = 0
+
+
+try:
+
+    while True:
         
 
-```#Mindig a legkisebb cimlettol kezdje a lekerdezest!```
-```#A 4-s gomb akkor is rakerdezzen a torlesre, ha kozben masik gombot nyomunk!```
+#Mindig a legkisebb cimlettol kezdje a lekerdezest!
+#A 4-s gomb akkor is rakerdezzen a torlesre, ha kozben masik gombot nyomunk!
 
-        ```if GPIO.input(SW1) == GPIO.LOW:```
-            ```SW4_state = 0```
-            ```SW2_state = 0```
-        ```if GPIO.input(SW2) == GPIO.LOW:```
-            ```SW4_state = 0```
-            ```SW1_state = 0```
-        ```if GPIO.input(SW3) == GPIO.LOW:```
-            ```SW1_state = 0```
-            ```SW4_state = 0```
-        ```if GPIO.input(SW4) == GPIO.LOW:```
-            ```SW2_state = 0```
+        if GPIO.input(SW1) == GPIO.LOW:
+
+            SW4_state = 0
+
+            SW2_state = 0
+
+
+        if GPIO.input(SW2) == GPIO.LOW:
+
+            SW4_state = 0
+
+            SW1_state = 0
+
+        if GPIO.input(SW3) == GPIO.LOW:
+
+            SW1_state = 0
+
+            SW4_state = 0
+
+        if GPIO.input(SW4) == GPIO.LOW:
+
+            SW2_state = 0
+
             
 
 
 ```#Teljes osszeg kiirasa - Az egyes gomb megnyomására lép be ebbe a részbe a program.  Megnyitja sorban a címletek filejait a bennük lévő értékeket a címlettel megszorozza és hozzáadja a teljes összeghez. A végén kiírja!```
 
-        ```if GPIO.input(SW1) == GPIO.LOW:```
-            ```osszeg = 0```
-            ```lcd.clear()```
-            ```with open('file5') as file:```
-                ```osszeg += (int(file.read())*5)```
-            ```with open('file10') as file:```
-                ```osszeg += (int(file.read())*10)```
-            ```with open('file20') as file:```
-                ```osszeg += (int(file.read())*20)```
-            ```with open('file50') as file:```
-                ```osszeg += (int(file.read())*50)```
-            ```with open('file100') as file:```
-                ```osszeg += (int(file.read())*100)```
-            ```with open('file200') as file:```
-                ```osszeg += (int(file.read())*200)```
-            ```lcd.message("Teljes osszeg: \n" + str(osszeg) + "HUF!")```
+        if GPIO.input(SW1) == GPIO.LOW:
+       
+     osszeg = 0
+       
+     lcd.clear()
+       
+     with open('file5') as file:
+       
+         osszeg += (int(file.read())*5)
+       
+     with open('file10') as file:
+       
+         osszeg += (int(file.read())*10)
+       
+     with open('file20') as file:
+       
+         osszeg += (int(file.read())*20)
+       
+     with open('file50') as file:
+       
+         osszeg += (int(file.read())*50)
+       
+     with open('file100') as file:
+       
+         osszeg += (int(file.read())*100)
+       
+     with open('file200') as file:
+       
+         osszeg += (int(file.read())*200)
+       
+     lcd.message("Teljes osszeg: \n" + str(osszeg) + "HUF!")
 
 
 
-```#Kulon darabszam kiirasa - A kettes gomb megnyomására lép be ide a program, mivel az értéke nullára van állítva, ezért az ötforintosok darabszámát azonnal kiírja. Amennyiben megint megnyomjuk a kettes gombot, az SW2_state változóhoz hozzáad egyet és maradékosan osztja el hattal, ennek az értéke 2 lesz, ez kerül bele az SW2_state változóba. Amikor eléri a hatos számot és maradékosan osztja, akkor újra nulla kerül a változóba, így megint az otos számát írja ki és így meg ciklusosan körbe, amíg mások gombot nem nyomunk meg. ```
 
-        ```if GPIO.input(SW2) == GPIO.LOW:```
-            ```lcd.clear()```
-            ```if (SW2_state == 0):```
-                ```with open('file5') as file:```
-                    ```lcd.message ('Otforintosok\n szama: ' + file.read() + 'db')```
-                    ```time.sleep(0.5)```
-            ```if (SW2_state == 1):```
-                ```with open('file10') as file:```
-                    ```lcd.message ('Tizforintosok\n szama: ' + file.read() + 'db')```
-                    ```time.sleep(0.5)```
-            ```if (SW2_state == 2):```
-                ```with open('file20') as file:```
-                    ```lcd.message ('Huszforintosok\n szama: ' + file.read() + 'db')```
-                ```time.sleep(0.5)```
-            ```if (SW2_state == 3):```
-                ```with open('file50') as file:```
-                    ```lcd.message ('Otvenforintosok\n szama: ' + file.read() + 'db')```
-                ```time.sleep(0.5)```
-            ```if (SW2_state == 4):```
-                ```with open('file100') as file:```
-                    ```lcd.message ('Szazforintosok\n szama: ' + file.read() + 'db')```
-                ```time.sleep(0.5)```
-            ```if (SW2_state == 5):```
-                ```with open('file200') as file:```
-                    ```lcd.message ('Ketszazasok\n szama: ' + file.read() + 'db')```
-                ```time.sleep(0.5)```
-            ```SW2_state = (SW2_state+1)%6```
-            
- ```#Funkciok ismertetese! - Hármas gomb lenyomására kiírja, hogy a másik gombok milyen funkciókkal rendelkeznek. ```
+#Kulon darabszam kiirasa - A kettes gomb megnyomására lép be ide a program, mivel az értéke nullára van állítva, ezért az ötforintosok darabszámát azonnal kiírja. Amennyiben megint megnyomjuk a kettes gombot, az SW2_state változóhoz hozzáad egyet és maradékosan osztja el hattal, ennek az értéke 2 lesz, ez kerül bele az SW2_state változóba. Amikor eléri a hatos számot és maradékosan osztja, akkor újra nulla kerül a változóba, így megint az otos számát írja ki és így meg ciklusosan körbe, amíg mások gombot nem nyomunk meg.
+
+       if GPIO.input(SW2) == GPIO.LOW:
+       
+     lcd.clear()
+       
+     if (SW2_state == 0):
+       
+         with open('file5') as file:
+       
+             lcd.message ('Otforintosok\n szama: ' + file.read() + 'db')
+       
+             time.sleep(0.5)
+       
+     if (SW2_state == 1):
+       
+         with open('file10') as file:
+       
+             lcd.message ('Tizforintosok\n szama: ' + file.read() + 'db')
+       
+             time.sleep(0.5)
+       
+     if (SW2_state == 2):
+       
+         with open('file20') as file:
+       
+             lcd.message ('Huszforintosok\n szama: ' + file.read() + 'db')
+       
+         time.sleep(0.5)
+       
+     if (SW2_state == 3):
+       
+         with open('file50') as file:
+       
+             lcd.message ('Otvenforintosok\n szama: ' + file.read() + 'db'
+       
+         time.sleep(0.5)
+       
+     if (SW2_state == 4):
+       
+         with open('file100') as file:
+       
+             lcd.message ('Szazforintosok\n szama: ' + file.read() + 'db')
+       
+         time.sleep(0.5)
+       
+     if (SW2_state == 5):
+       
+         with open('file200') as file:
+       
+             lcd.message ('Ketszazasok\n szama: ' + file.read() + 'db')
+       
+         time.sleep(0.5)
+       
+     SW2_state = (SW2_state+1)%6
+       
+     
+#Funkciok ismertetese! - Hármas gomb lenyomására kiírja, hogy a másik gombok milyen funkciókkal rendelkeznek. 
  
-        ```if GPIO.input(SW3) == GPIO.LOW:```
-            ```lcd.clear()```
-            ```i = 0```
-            ```if (SW3_state == 0):```
-                ```lcd.message('Teljes osszeg\n1-s gomb!')```
-                ```time.sleep(0.5)```
-            ```if (SW3_state == 1):```
-                ```lcd.message('Ermek darabszama\n2-s gomb')```
-                ```time.sleep(0.5)```
-            ```if (SW3_state == 2):```
-                ```lcd.message('Nullazas\n4-s gomb')```
-                ```time.sleep(0.5)```
-            ```if (SW3_state == 3):```
-                ```lcd.message('Dobja be\naz ermeket')```
-                ```time.sleep(0.5)```
-            ```SW3_state = (SW3_state+1)%4```
+        if GPIO.input(SW3) == GPIO.LOW:
+       
+     lcd.clear()
+       
+     i = 0
+       
+     if (SW3_state == 0):
+       
+         lcd.message('Teljes osszeg\n1-s gomb!')
+       
+         time.sleep(0.5)
+       
+     if (SW3_state == 1):
+       
+         lcd.message('Ermek darabszama\n2-s gomb')
+       
+         time.sleep(0.5)
+       
+     if (SW3_state == 2):
+       
+         lcd.message('Nullazas\n4-s gomb')
+       
+         time.sleep(0.5)
+       
+     if (SW3_state == 3):
+       
+         lcd.message('Dobja be\naz ermeket')
+       
+         time.sleep(0.5)
+       
+     SW3_state = (SW3_state+1)%4
 
 
-```#Teljes osszeg nullazasa - Négyes gomb lenyomására rákérdez, hogy  valóban törölni szeretnénk-e az eddig bedobott darabszámokat és ezzel együtt a teljes összeget is. Amennyiben megint a 4-s gombot nyomjuk meg, végigmegy a program a címletekhez tartozó fileakon és nulla értéket ment el mindegyikbe.```
+
+
+#Teljes osszeg nullazasa - Négyes gomb lenyomására rákérdez, hogy  valóban törölni szeretnénk-e az eddig bedobott darabszámokat és ezzel együtt a teljes összeget is. Amennyiben megint a 4-s gombot nyomjuk meg, végigmegy a program a címletekhez tartozó fileakon és nulla értéket ment el mindegyikbe.
 
      if GPIO.input(SW4) == GPIO.LOW:
-            lcd.clear()
-            if (SW4_state == 0):
-                lcd.message('Teljes osszeg\n nullazasa? I/N')
-                time.sleep(0.5)
-            if (SW4_state == 1):
-                temp = 0
-                with open('file5', 'w') as file:
-                    file.write (str(temp))
-                with open('file10', 'w') as file:
-                    file.write (str(temp))
-                with open('file20', 'w') as file:
-                    file.write (str(temp))
-                with open('file50', 'w') as file:
-                    file.write (str(temp))
-                with open('file100', 'w') as file:
-                    file.write (str(temp))
-                with open('file200', 'w') as file:
-                    file.write (str(temp))
-                    time.sleep(0.5)
-                lcd.clear()
-                lcd.message("Minden cimlet\n NULLAZVA")
-                SW4_state = 0
-            SW4_state = (SW4_state+1)%3
-            
+   
+         lcd.clear()
+   
+         if (SW4_state == 0):
+   
+             lcd.message('Teljes osszeg\n nullazasa? I/N')
+   
+             time.sleep(0.5)
+   
+         if (SW4_state == 1):
+   
+             temp = 0
+   
+             with open('file5', 'w') as file:
+   
+                 file.write (str(temp))
+   
+             with open('file10', 'w') as file:
+   
+                 file.write (str(temp))
+   
+             with open('file20', 'w') as file:
+   
+                 file.write (str(temp))
+   
+             with open('file50', 'w') as file:
+   
+                 file.write (str(temp))
+   
+             with open('file100', 'w') as file:
+   
+                 file.write (str(temp))
+   
+             with open('file200', 'w') as file:
+   
+                 file.write (str(temp))
+   
+                 time.sleep(0.5)
+   
+             lcd.clear()
+   
+             lcd.message("Minden cimlet\n NULLAZVA")
+   
+             SW4_state = 0
+   
+         SW4_state = (SW4_state+1)%3
+   
+         
             
 except KeyboardInterrupt:
+
     lcd.clear()
+
     GPIO.cleanup()
+
 
 A végeredmény itt megtekinthető: https://files.fm/thumb_show.php?i=fvg7ahpqk&view
 
-
-
-A fejlesztői dokumentáció tartalmazza a feladat kidolgozása során felmerülő összes részletet. (
- képek a kész projektről, stb.)
-A felhasználói útmutató/dokumentáció tartalmazza mindazokat az információklat, melyek szükségesek a modell beüzemeléséhez és rendeltetésszerű használatához egy laikus felhasználó számára.
-A dokumentációkat a repository Wiki szekciójában kell elkészíteni. A formázáshoz pedig Markdown szintakszisokat kell alkalmazni. Ehhez nyújthat induló segítséget az alábbi oldal: Markdown Cheat Sheet
 
 
